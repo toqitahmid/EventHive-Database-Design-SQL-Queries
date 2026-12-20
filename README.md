@@ -8,7 +8,7 @@ EventHive is a relational database design project for managing event organizers,
 | --- | --- | --- |
 | `users` | Stores account information for people who use EventHive. A user may organize events or attend them. | `id` is the primary key. `name` and `password` are required. `email` is required and should be unique. `role` is an enum that identifies the user's role in the system. |
 | `events` | Stores events, including their title, category, schedule, capacity, price, and organizer. | `id` is the primary key. `title`, `category`, `date`, `total_seats`, `available_seats`, `price`, and `organizer_id` are required. `organizer_id` is a foreign key to `users(id)`. `total_seats` and `available_seats` should be non-negative, and `available_seats` should not exceed `total_seats`. `price` should be non-negative. |
-| `bookings` | Stores a user's tickets for a specific event and the resulting booking status and price. | `id` is the primary key. `event_id`, `attendee_id`, `ticket_booked`, `total_price`, and `status` are required. `event_id` references `events(id)`; `attendee_id` references `users(id)`. `ticket_booked` should be at least 1, `total_price` should be non-negative, and `status` should use the application's defined enum values. |
+| `bookings` | Stores a user's tickets for a specific event and the resulting booking status and price. | `id` is the primary key. `event_id`, `attendee_id`, `ticket_booked`, `total_price`, and `status` are required. `event_id` references `events(id)`; `attendee_id` references `users(id)`. `ticket_booked` should be at least 1, `total_price` should be non-negative, and `status` should use the application's defined values. |
 
 ### Column Summary
 
@@ -42,5 +42,3 @@ EventHive is a relational database design project for managing event organizers,
 | `users` → `events` | One user may organize zero or many events; each event has one organizer. | `events.organizer_id` → `users.id` | An organizer creates and manages events. |
 | `users` → `bookings` | One user may make zero or many bookings; each booking belongs to one attendee. | `bookings.attendee_id` → `users.id` | Attendees record ticket purchases through bookings. |
 | `events` → `bookings` | One event may have zero or many bookings; each booking is for one event. | `bookings.event_id` → `events.id` | Events receive and track tickets sold by bookings. |
-
-![EventHive entity relationship diagram](https://raw.githubusercontent.com/toqitahmid/EventHive-Database-Design-SQL-Queries/main/README.png)
