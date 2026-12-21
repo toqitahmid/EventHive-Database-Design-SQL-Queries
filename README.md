@@ -4,36 +4,43 @@ EventHive is a relational database design project for managing event organizers,
 
 ## Entities
 
-| Entity | Description | Constraints |
-| --- | --- | --- |
-| `users` | Stores account information for people who use EventHive. A user may organize events or attend them. | `id` is the primary key. `name` and `password` are required. `email` is required and should be unique. `role` is an enum that identifies the user's role in the system. |
-| `events` | Stores events, including their title, category, schedule, capacity, price, and organizer. | `id` is the primary key. `title`, `category`, `date`, `total_seats`, `available_seats`, `price`, and `organizer_id` are required. `organizer_id` is a foreign key to `users(id)`. `total_seats` and `available_seats` should be non-negative, and `available_seats` should not exceed `total_seats`. `price` should be non-negative. |
-| `bookings` | Stores a user's tickets for a specific event and the resulting booking status and price. | `id` is the primary key. `event_id`, `attendee_id`, `ticket_booked`, `total_price`, and `status` are required. `event_id` references `events(id)`; `attendee_id` references `users(id)`. `ticket_booked` should be at least 1, `total_price` should be non-negative, and `status` should use the application's defined values. |
+| Entity | Description |
+| --- | --- | 
+| `users` | Stores account information for people who use EventHive. A user may organize events or attend them. | 
+| `events` | Stores events, including their title, category, schedule, capacity, price, and organizer. | 
+| `bookings` | Stores a user's tickets for a specific event and the resulting booking status and price. |
 
 ### Column Summary
 
-| Entity | Column | Type | Key / constraint |
-| --- | --- | --- | --- |
-| `users` | `id` | `int` | Primary key |
-| `users` | `name` | `varchar` | Required |
-| `users` | `email` | `varchar` | Required; unique |
-| `users` | `password` | `text` | Required |
-| `users` | `role` | `enum` | Required |
-| `events` | `id` | `int` | Primary key |
-| `events` | `title` | `varchar` | Required |
-| `events` | `description` | `text` | Optional |
-| `events` | `category` | `varchar` | Required |
-| `events` | `date` | `timestamp` | Required |
-| `events` | `total_seats` | `int` | Required; non-negative |
-| `events` | `available_seats` | `int` | Required; 0 to `total_seats` |
-| `events` | `price` | `decimal` | Required; non-negative |
-| `events` | `organizer_id` | `int` | Foreign key to `users(id)` |
-| `bookings` | `id` | `int` | Primary key |
-| `bookings` | `event_id` | `int` | Foreign key to `events(id)` |
-| `bookings` | `attendee_id` | `int` | Foreign key to `users(id)` |
-| `bookings` | `ticket_booked` | `int` | Required; at least 1 |
-| `bookings` | `total_price` | `decimal` | Required; non-negative |
-| `bookings` | `status` | `varchar` | Required; application-defined booking status |
+#### `users`
+| Column | Type | Key / constraint |
+| --- | --- | --- |
+| `id` | `int` | Primary key |
+| `name` | `varchar` | Required |
+| `email` | `varchar` | Required; unique |
+| `password` | `text` | Required |
+| `role` | `enum` | Required |
+#### `events`
+| Column | Type | Key / constraint |
+| --- | --- | --- |
+| `id` | `int` | Primary key |
+| `title` | `varchar` | Required |
+| `description` | `text` | Optional |
+| `category` | `varchar` | Required |
+| `date` | `timestamp` | Required |
+| `total_seats` | `int` | Required; non-negative |
+| `available_seats` | `int` | Required; 0 to `total_seats` |
+| `price` | `decimal` | Required; non-negative |
+| `organizer_id` | `int` | Foreign key to `users(id)` |
+#### `bookings`
+| Column | Type | Key / constraint |
+| --- | --- | --- |
+| `id` | `int` | Primary key |
+| `event_id` | `int` | Foreign key to `events(id)` |
+| `attendee_id` | `int` | Foreign key to `users(id)` |
+| `ticket_booked` | `int` | Required; at least 1 |
+| `total_price` | `decimal` | Required; non-negative |
+| `status` | `varchar` | Required; application-defined booking status |
 
 ## Entity Relationships
 
