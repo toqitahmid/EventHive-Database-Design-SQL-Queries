@@ -6,12 +6,13 @@ select
   u.name as attendee_name, 
   b.event_id as event_id,
   e.title as event_title,
-  b.ticket_booked as tickets_booked,
+  b.tickets_booked as tickets_booked,
   b.total_price as total_price,
   b.status as status
 from bookings as b
 inner join events as e on e.id = b.event_id
 inner join users as u on u.id = b.attendee_id
+order by booking_id asc
 
 -- Query 2
   
@@ -47,7 +48,7 @@ select
   e.id as event_id, 
   e.title as title,
   count(*) as confirmed_bookings,
-  sum(b.ticket_booked) as tickets_sold,
+  sum(b.tickets_booked) as tickets_sold,
   sum(b.total_price) as revenue
 from events as e
 join bookings as b on b.event_id = e.id
