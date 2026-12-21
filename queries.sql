@@ -37,7 +37,7 @@ e.available_seats as available_seats,
 e.price as price
 from events as e
 where 
-  category = 'Technology'
+  category = 'tech'
   and available_seats > 1
   and date >= '2027-02-01 09:00:00'
 order by date asc, e.id asc
@@ -54,7 +54,7 @@ from events as e
 join bookings as b on b.event_id = e.id
 where b.status = 'confirmed'
 group by(e.id, e.title)
-having count(*) = 2
+having count(*) > 2
 order by revenue desc, e.id asc
 
 
