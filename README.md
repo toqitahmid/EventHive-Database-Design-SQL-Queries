@@ -2,6 +2,10 @@
 
 EventHive is a relational database design project for managing event organizers, attendees, events, and bookings. It models the event lifecycle from event creation and seat availability through ticket booking and confirmed revenue reporting.
 
+## Live Demo
+
+[View the EventHive demo](https://ssr.delowarhusain.com)
+
 ## Entity Relationship Diagram
 
 [View the EventHive ERD](https://drawsql.app/teams/toqi/diagrams/eventhive)
